@@ -1,0 +1,121 @@
+/* ===== Global Theme ===== */
+:root {
+  --primary: #2563eb;
+  --text-muted: #6b7280;
+  --border: #e5e7eb;
+  --card-bg: #ffffff;
+  --page-bg: #f6f8fb;
+}
+
+/* ===== Page ===== */
+body {
+  font-family: Arial, sans-serif;
+  background: var(--page-bg);
+  margin: 0;
+  padding: 20px;
+}
+
+/* ===== Card Component ===== */
+.card {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 20px;
+  background: var(--card-bg);
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+h1 {
+  font-size: 22px;
+  margin-bottom: 15px;
+}
+
+/* ===== Form Layout ===== */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+/* ===== Inputs ===== */
+label {
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+input, select {
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+/* ===== Buttons ===== */
+.actions {
+  margin-top: 15px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+button {
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--primary);
+  border: 1px solid var(--primary);
+}
+
+/* ===== Table List Page ===== */
+.table-wrapper {
+  max-width: 900px;
+  margin: 0 auto;
+  background: var(--card-bg);
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+th, td {
+  padding: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  background: #f0f2f5;
+  text-align: left;
+}
+
+tr:hover {
+  background: #f9fafb;
+}
+
+/* Responsive */
+@media(max-width: 700px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

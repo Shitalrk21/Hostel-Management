@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Hostel List</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="table-wrapper">
+  <h1>Hostel List</h1>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Type</th>
+        <th>Address</th>
+        <th>Capacity</th>
+        <th>Contact</th>
+      </tr>
+    </thead>
+    <tbody id="hostelBody"></tbody>
+  </table>
+
+  <div class="actions" style="margin-top:20px;">
+    <button class="btn-primary" onclick="window.location='hostel-form.html'">Add New Hostel</button>
+  </div>
+</div>
+
+<script>
+async function loadHostels() {
+  const res = await fetch("/api/hostel/list");
+  const data = await res.json();
+
+  const body = document.getElementById("hostelBody");
+  body.innerHTML = "";
+
+  data.forEach(h => {
+    body.innerHTML += `
+      <tr>
+        <td>${h.id}</td>
+        <td>${h.name}</td>
+        <td>${h.type}</td>
+        <td>${h.address}</td>
+        <td>${h.capacity}</td>
+        <td>${h.contactNo}</td>
+      </tr>
+    `;
+  });
+}
+
+loadHostels();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Building List</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<div class="card">
+    <div class="header-row">
+        <h1>Building List</h1>
+        <button class="btn-primary" onclick="window.location='building-form.html'">
+            + Add Building
+        </button>
+    </div>
+
+    <table class="list-table">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Building Name</th>
+            <th>No. of Floors</th>
+            <th>Warden</th>
+            <th>Hostel Name</th>
+        </tr>
+        </thead>
+        <tbody id="buildingTableBody">
+        <!-- data loads here -->
+        </tbody>
+    </table>
+</div>
+
+<script>
+async function loadBuildings() {
+    const res = await fetch("/api/building/all");   // <-- backend should return list
+    const buildings = await res.json();
+
+    const table = document.getElementById("buildingTableBody");
+
+    buildings.forEach(b => {
+        const row = `
+          <tr>
+            <td>${b.id}</td>
+            <td>${b.name}</td>
+            <td>${b.noOfFloors}</td>
+            <td>${b.warden}</td>
+            <td>${b.hostel ? b.hostel.name : 'N/A'}</td>
+          </tr>
+        `;
+        table.innerHTML += row;
+    });
+}
+
+loadBuildings();
+</script>
+
+</body>
+</html>

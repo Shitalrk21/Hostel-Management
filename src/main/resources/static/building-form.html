@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Add Building</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="card">
+  <h1>Add Building</h1>
+
+  <form id="buildingForm">
+    <div class="grid">
+
+      <label>
+        Building Name
+        <input type="text" id="name" required>
+      </label>
+
+      <label>
+        No. of Floors
+        <input type="number" id="noOfFloors" required>
+      </label>
+
+      <label>
+        Warden Name
+        <input type="text" id="warden" required>
+      </label>
+
+      <label>
+        Select Hostel
+        <select id="hostelId" required>
+          <option value="">Loading hostels...</option>
+        </select>
+      </label>
+
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn-secondary" onclick="window.location='building-list.html'">
+        View List
+      </button>
+      <button type="submit" class="btn-primary">Save Building</button>
+    </div>
+
+    <p id="msg"></p>
+  </form>
+</div>
+
+
+<script>
+// ------------------------
+// LOAD HOSTELS IN DROPDOWN
+// ------------------------
+async function loadHostels() {
+    const res = await fetch("/api/hostel/list");
+    const hostels = await res.json();
+
+    const dropdown = document.getElementById("hostelId");
+    dropdown.innerHTML = "<option value=''>Select Hostel</option>";
+
+    hostels.forEach(h => {
+        let opt = document.createElement("option");
+        opt.value = h.id;        // IMPORTANT!!
+        opt.textContent = h.name;
+        dropdown.appendChild(opt);
+    });
+}
+
+loadHostels();
+
+
+// ------------------------
+// SAVE BUILDING FORM
+// ------------------------
+document.getElementById("buildingForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const data = {
+        name: document.getElementById("name").value,
+        noOfFloors: parseInt(document.getElementById("noOfFloors").value),
+        warden: document.getElementById("warden").value,
+        hostelId: parseInt(document.getElementById("hostelId").value)
+    };
+
+    const res = await fetch("/api/building", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(data)
+    });
+
+    if (res.ok) {
+        document.getElementById("msg").innerText = "Building Added!";
+    } else {
+        document.getElementById("msg").innerText = "Error saving building!";
+    }
+});
+</script>
+
+</body>
+</html>

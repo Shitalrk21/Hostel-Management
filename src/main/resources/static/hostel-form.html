@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Add Hostel</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="card">
+  <h1>Add Hostel</h1>
+
+  <form id="hostelForm">
+    <div class="grid">
+
+      <label>
+        Hostel Name
+        <input type="text" id="name" required>
+      </label>
+
+      <label>
+        Type
+        <select id="type" required>
+          <option value="">Select</option>
+          <option value="Boys">Boys</option>
+          <option value="Girls">Girls</option>
+          <option value="Co-Ed">Co-Ed</option>
+        </select>
+      </label>
+
+      <label class="full">
+        Address
+        <input type="text" id="address" required>
+      </label>
+
+      <label>
+        Capacity
+        <input type="number" id="capacity" required>
+      </label>
+
+      <label>
+        Contact No
+        <input type="number" id="contactNo" required>
+      </label>
+
+      <label class="full">
+        Website
+        <input type="text" id="website">
+      </label>
+
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn-secondary" onclick="window.location='hostel-list.html'">
+        View List
+      </button>
+      <button type="submit" class="btn-primary">Save Hostel</button>
+    </div>
+
+    <p id="msg"></p>
+  </form>
+</div>
+
+<script>
+document.getElementById("hostelForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const data = {
+    name: document.getElementById("name").value,
+    address: document.getElementById("address").value,
+    capacity: parseInt(document.getElementById("capacity").value),
+    contactNo: parseInt(document.getElementById("contactNo").value),
+    type: document.getElementById("type").value,
+    website: document.getElementById("website").value
+  };
+
+  console.log("Sending Data:", data); // Debug (optional)
+
+  const res = await fetch("/api/hostel", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify(data)
+  });
+
+  if (res.ok) {
+    document.getElementById("msg").innerText = "Hostel Added!";
+    document.getElementById("hostelForm").reset();
+  } else {
+    document.getElementById("msg").innerText = "Error adding hostel.";
+  }
+});
+</script>
+
+
+</body>
+</html>
